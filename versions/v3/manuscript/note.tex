@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A deletion proof of Škorić’s binomial conjecture and the Sudheesh–Nair variance identity},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Truncated binomial means; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\skoric}{\v{S}kori\'{c}}
+
+\title{A deletion proof of \skoric{}'s binomial conjecture\\
+and the Sudheesh--Nair variance identity}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Uniform deletion proves \skoric{}'s Conjecture~1
+\cite[\S6.2, p.~966, (35)]{skoric} on decreasing normalized binomial means
+by recovering, for caps below the row length, an equivalent form of the
+conditional variance identity of Sudheesh and Nair
+(2010, \cite[p.~83, Example~1]{sn}).
+The comparison also follows from Zhu, Li and Hayashi
+(2022, \cite[p.~10, Lemma~3.5]{zhu}).
+For general weights the deletion argument gives a covariance formula
+with an equality criterion and extends to normalized factorial moments.
+We recover \skoric{}'s even endpoint, evaluate the odd endpoint and
+prove that both minima are unique.
+\end{abstract}
+
+\section{The conjecture and the variance formula}
+For integers $n,r\ge1$, put
+\[
+ f(n,r)=\frac{\sum_{j=0}^r j\binom nj}{r\sum_{j=0}^r\binom nj},
+ \qquad \binom nj=0\quad(j>n).
+\]
+For $r\le n/2$, \skoric{} states Conjecture~1
+\cite[\S6.2, p.~966, (35)]{skoric} in the words
+\textquotedblleft The function $f(x,r)$ is decreasing in $r$.\textquotedblright{}
+Here $x=n$. This permits taking the largest admissible cap in
+\cite[p.~967, (43)--(45)]{skoric}. We prove strict decrease for every
+positive cap, even for a biased binomial row.
+
+\begin{theorem}\label{thm:main}
+Let $X\sim\mathrm{Bin}(n,p)$ with $n\ge1$ and $0<p<1$. For integers $r\ge1$
+write $S_r=\mathbb P(X\le r)$ and $F_p(r)=\mathbb E[X\mid X\le r]/r$.
+Then
+\begin{equation}\label{gap}
+ F_p(r)-F_p(r+1)=
+ \frac{S_r\,\operatorname{Var}(X\mid X\le r)}{(1-p)r(r+1)S_{r+1}}>0 .
+\end{equation}
+Thus $F_p(s)<F_p(r)$ whenever $s>r$ is an integer.
+For $p=1/2$ this applies to
+$f(n,r)=\sum_{j=0}^r j\binom nj/(r\sum_{j=0}^r\binom nj)$.
+For $r\ge n$ the gap is
+$np/[r(r+1)]$.
+\end{theorem}
+
+\paragraph{The conditional variance identity.}
+For $1\le r<n$, equation~\eqref{gap} is equivalent to the binomial
+formula of Sudheesh and Nair \cite[p.~83, Example~1]{sn}.
+Put $q=1-p$, $Y=n-X\sim\mathrm{Bin}(n,q)$ and $x=n-r-1$.
+Then $Y>x$ means $X\le r$. Write $\mu_k=\mathbb E[X\mid X\le k]$,
+$\mu=\mu_r$ and $m=\mathbb E[Y\mid Y>x]=n-\mu$. Their formula gives
+\[
+ \operatorname{Var}(X\mid X\le r)
+ =nq-qm+(nq-m)(m-x-1)
+ =q\mu+(np-\mu)(\mu-r).
+\]
+Set $a_j=\mathbb P(X=j)$ and $a=a_{r+1}$. Summing
+$q(j+1)a_{j+1}=p(n-j)a_j$ from $j=0$ to $r$ gives
+$q(S_r\mu+(r+1)a)=pS_r(n-\mu)$, so $np-\mu=q(r+1)a/S_r$.
+The update $S_{r+1}\mu_{r+1}=S_r\mu+(r+1)a$ and $S_{r+1}=S_r+a$ yield
+\[
+ \frac{qr(r+1)S_{r+1}}{S_r}\bigl(F_p(r)-F_p(r+1)\bigr)
+ =q\mu+\frac{q(r+1)a}{S_r}(\mu-r)
+ =q\mu+(np-\mu)(\mu-r).
+\]
+The multiplier is positive, proving the equivalence in both directions.
+
+\paragraph{A second route to monotonicity.}
+For $0\le k<n$, summing
+$(j+1)\mathbb P(X=j+1)=\frac p{1-p}(n-j)\mathbb P(X=j)$
+over $0\le j\le k$ gives
+\[
+ \frac{F_p(k+1)}{1-F_p(k+1)}
+ =\frac{\sum_{i=0}^{k+1}i\mathbb P(X=i)}
+ {\sum_{i=0}^{k+1}(k+1-i)\mathbb P(X=i)}
+ =\frac p{1-p}\frac{n-\mu_k}{1+k-\mu_k}.
+\]
+Zhu, Li and Hayashi \cite[p.~10, Lemma~3.5]{zhu} prove that both
+$\mu_k$ and $k-\mu_k$ increase strictly in $k$. Thus the positive
+numerator decreases and the denominator increases, proving strict
+decrease through cap $n$.
+
+\section{Deleting a slot}
+The normalization by $r$ suggests interpreting the mean as the expected
+fraction of marked slots. Uniform deletion preserves that fraction in
+expectation. Comparing the resulting count with the count at the smaller
+cap will account for the variance in \eqref{gap}.
+
+\begin{lemma}\label{cov}
+Let $a_j$ be positive weights on an initial interval of the nonnegative
+integers containing $0,1$, and zero elsewhere. For $t\ge1$ put
+$A_t=\sum_{j=0}^t a_j$, let $\mathbb P(J_t=j)=a_j/A_t$ for $0\le j\le t$,
+and set $M(t)=\mathbb E[J_t]/t$. On the positive support define
+\[
+ h(j)=j-(j+1)\frac{a_{j+1}}{a_j}.
+\]
+For every integer $r\ge1$,
+\begin{equation}\label{identity}
+ M(r)-M(r+1)=
+ \frac{A_r}{r(r+1)A_{r+1}}\operatorname{Cov}(J_r,h(J_r)).
+\end{equation}
+If $h$ is nondecreasing on the support of $J_r$, the gap is nonnegative,
+with equality precisely when $h$ is constant there.
+\end{lemma}
+
+\begin{proof}
+Given $J_{r+1}=k$, mark $k$ of $r+1$ slots and delete one slot uniformly.
+The number $Y$ of surviving marks has conditional mean $rk/(r+1)$, hence
+$\mathbb E[Y]/r=M(r+1)$. For $0\le j\le r$, deletion of an unmarked or
+a marked slot gives
+\[
+ \mathbb P(Y=j)=\frac{(r+1-j)a_j+(j+1)a_{j+1}}{(r+1)A_{r+1}}.
+\]
+This vanishes when $a_j=0$. Otherwise it equals
+$c(r+1-h(j))\mathbb P(J_r=j)$, where $c=A_r/((r+1)A_{r+1})$.
+Summing first against $1$ and then against $j$ gives
+\[
+ 1=c\,\mathbb E[r+1-h(J_r)],\qquad
+ \mathbb E[Y]=c\,\mathbb E[J_r(r+1-h(J_r))].
+\]
+Multiply the first equality by $\mathbb E[J_r]$, subtract the second and
+divide by $r$ to obtain \eqref{identity}. For an independent copy $J'$ of
+$J_r$, twice the covariance equals
+$\mathbb E[(J_r-J')(h(J_r)-h(J'))]$ by expansion. Under monotonicity the
+integrand is nonnegative and is positive on a pair of positive mass
+whenever $h$ takes two distinct values.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $a_j=\mathbb P(X=j)$. The identity
+$(j+1)a_{j+1}=(n-j)p\,a_j/(1-p)$ holds through $j=n$, so
+$h(j)=(j-np)/(1-p)$ on the support. Its covariance with $J_r$ is
+$\operatorname{Var}(J_r)/(1-p)$, giving \eqref{gap}. Both 0 and 1 have
+positive conditional probability. Summing the positive gaps proves the
+comparison. For $p=1/2$ the common factor $2^{-n}$ cancels. For $r\ge n$
+we have $F_p(r)=np/r$, giving the stated tail formula.
+\end{proof}
+
+For example, ultra-log-concavity in the sense of
+\cite[Definition~2.3, eq.~(4)]{johnson} means that
+$j a_j^2\ge (j+1)a_{j-1}a_{j+1}$ for $j\ge1$.
+Dividing by $a_{j-1}a_j$ wherever $a_j>0$ gives
+$h(j)-h(j-1)\ge1$. Thus the gap is strictly positive.
+For $r\ge1$, the private lemma
+\href{https://github.com/the-omega-institute/trureturing/blob/275baca4d992d4c9346f9ae8e0889b058427171c/D5/S3/Entropy/PoissonBinomial/SkoricTruncatedBinomialMean.lean#L489}{\texttt{adjacent\_strict}}
+proves $M(r+1)<M(r)$ assuming $a_0,\ldots,a_{r+1}>0$ and the preceding
+inequality for $1\le j\le r$.
+The covariance argument also applies to $a_j=q^j$, $0<q<1$, where this increment
+is $1-q$ and the ultra-log-concavity inequality fails.
+
+\paragraph{Higher factorial moments.}
+For the weights of Lemma~\ref{cov} and integers $1\le d\le t$, set
+$B_t(d)=\mathbb E[\binom{J_t}{d}]/\binom{t}{d}$.
+This is the probability that a uniformly sampled set of $d$ slots consists
+entirely of marks. For $r\ge d$,
+\begin{equation}\label{higher}
+ B_r(d)-B_{r+1}(d)=
+ \frac{A_r}{(r+1)A_{r+1}\binom rd}
+ \operatorname{Cov}\!\left(\binom{J_r}d,h(J_r)\right).
+\end{equation}
+Indeed, deleting a uniform slot and then sampling $d$ survivors
+gives a uniform $d$-subset of the original slots by symmetry.
+Thus $B_{r+1}(d)=\mathbb E[\binom Yd]/\binom rd$ for the surviving
+count $Y$ in the proof of Lemma~\ref{cov}. Summing its probability formula
+against $\binom jd$ instead of $j$ gives \eqref{higher}.
+If $h$ is nondecreasing on the support of $J_r$, the same independent-copy
+argument gives a nonnegative gap. It is positive exactly when
+$\mathbb P(J_r\ge d)>0$ and $h$ is nonconstant on the full support
+of $J_r$. Indeed, in that case both functions increase strictly between
+the two endpoints of the support. Otherwise one function is constant.
+For a binomial row this gives strict decrease for every $1\le d\le n$
+and $r\ge d$.
+
+\section{The largest admissible cap}
+\skoric{} evaluates the even case in \cite[p.~967, eq.~(45)]{skoric}.
+Keeping the central term of the preceding row gives the odd case as well.
+
+\begin{corollary}\label{central}
+Let $f(n,r)=\sum_{j=0}^r j\binom nj/(r\sum_{j=0}^r\binom nj)$
+for integers $n,r\ge1$. For $z\ge1$ an integer, put $b_z=4^{-z}\binom{2z}z$. Then
+\begin{equation}\label{center}
+ f(2z,z)=\frac1{1+b_z}
+ \quad<\quad f(2z+1,z)=\frac{2z+1}{2z}(1-b_z).
+\end{equation}
+Each value is the sharp lower bound for its row on $1\le r\le z$,
+attained only at $r=z$.
+\end{corollary}
+
+\begin{proof}
+By $j\binom nj=n\binom{n-1}{j-1}$ the numerator at $r=z$ is
+$n\sum_{i=0}^{z-1}\binom{n-1}i$. For $n=2z$ the latter sum is
+$2^{2z-2}$ by symmetry, and the sum in the denominator before multiplying
+by $z$ is $2^{2z-1}(1+b_z)$. For $n=2z+1$ the corresponding sums are
+$2^{2z-1}(1-b_z)$ and $2^{2z}$, respectively. This proves both formulas.
+Their strict ordering reduces to $(2z+1)b_z^2<1$. Starting with $b_0=1$,
+the ratio of successive terms of $(2z+1)b_z^2$ is
+$(2z+3)(2z+1)/(2z+2)^2<1$. The minimum assertion follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{Proof coverage.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/275baca4d992d4c9346f9ae8e0889b058427171c/D5/S3/Entropy/PoissonBinomial/SkoricTruncatedBinomialMean.lean}{\texttt{SkoricTruncatedBinomialMean.result}}
+proves the non-strict comparison
+$f(n,s)\le f(n,r)$ for $n\ge2$, $1\le r<s$, and $2s\le n$.
+The covariance identity, its factorial moment extension, the variance formula and the central values follow from the written proofs here.
+
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{johnson} Oliver Johnson, \emph{Log-concavity and the maximum
+entropy property of the Poisson distribution},
+\href{https://arxiv.org/abs/math/0603647v2}{arXiv:math/0603647v2}
+(2006), p.~4.
+\bibitem{skoric} Boris \skoric, \emph{Quantum digital signatures with smaller
+public keys}, Quantum Information and Computation \textbf{21} (2021),
+nos.~11--12, 955--973. \href{https://doi.org/10.26421/QIC21.11-12-4}{doi:10.26421/QIC21.11-12-4}.
+\href{https://arxiv.org/abs/2012.15493v2}{arXiv:2012.15493v2}, \S6.2, Conjecture~6.3.
+\bibitem{sn} Kumar Kattumannil Sudheesh and N. Unnikrishnan Nair,
+\emph{Characterization of discrete distributions by conditional variance},
+Metron \textbf{68} (2010), no.~1, 77--85.
+\href{https://doi.org/10.1007/BF03263525}{doi:10.1007/BF03263525}.
+\bibitem{zhu} Huangjun Zhu, Zihao Li and Masahito Hayashi,
+\emph{Nearly tight universal bounds for the binomial tail probabilities},
+\href{https://arxiv.org/abs/2211.01688v1}{arXiv:2211.01688v1}
+(3 November 2022), \S3.2.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

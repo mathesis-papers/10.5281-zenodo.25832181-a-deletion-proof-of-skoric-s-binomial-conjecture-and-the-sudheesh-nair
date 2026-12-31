@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A deletion proof of Škorić’s binomial conjecture and the Sudheesh–Nair variance identity"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-31"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/skoric-truncated-binomial-mean?version=3"
+license: "CC-BY-4.0"

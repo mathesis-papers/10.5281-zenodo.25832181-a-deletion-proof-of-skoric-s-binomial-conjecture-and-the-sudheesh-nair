@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 65707,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "9fa15bcd947eda6fe61405995a9cc8a911489ec41ceb99c1f748535b13a4af12",
+      "sha256": "9fa15bcd947eda6fe61405995a9cc8a911489ec41ceb99c1f748535b13a4af12"
+    },
+    "source": {
+      "bytes": 8470,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "210a6f49c224f938a61b2ee6b827b13a9d5cd3c8036c84959256d06a923bb6f5",
+      "sha256": "210a6f49c224f938a61b2ee6b827b13a9d5cd3c8036c84959256d06a923bb6f5"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Uniform deletion proves Škorić’s Conjecture 1 [2, §6.2, p. 966, (35)] on decreasing normalized binomial means by recovering, for caps below the row length, an equivalent form of the conditional variance identity of Sudheesh and Nair (2010, [3, p. 83, Example 1]). The comparison also follows from Zhu, Li and Hayashi (2022, [4, p. 10, Lemma 3.5]). For general weights the deletion argument gives a covariance formula with an equality criterion and extends to normalized factorial moments. We recover Škorić’s even endpoint, evaluate the odd endpoint and prove that both minima are unique.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "275baca4d992d4c9346f9ae8e0889b058427171c",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/275baca4d992d4c9346f9ae8e0889b058427171c/D5/S3/Entropy/PoissonBinomial/SkoricTruncatedBinomialMean.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 65707,
+      "sha256": "9fa15bcd947eda6fe61405995a9cc8a911489ec41ceb99c1f748535b13a4af12",
+      "url": "/api/v1/collected-papers/skoric-truncated-binomial-mean/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-31T11:14:09.319124260Z",
+    "record": "skoric-truncated-binomial-mean",
+    "repository_name": "10.5281-zenodo.25832181-a-deletion-proof-of-skoric-s-binomial-conjecture-and-the-sudheesh-nair",
+    "source": {
+      "bytes": 8470,
+      "sha256": "210a6f49c224f938a61b2ee6b827b13a9d5cd3c8036c84959256d06a923bb6f5",
+      "url": "/api/v1/collected-papers/skoric-truncated-binomial-mean/files/source?version=3"
+    },
+    "title": "A deletion proof of Škorić’s binomial conjecture and the Sudheesh–Nair variance identity",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-31T11:14:09.319124260Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "skoric-truncated-binomial-mean"
+  }
+}

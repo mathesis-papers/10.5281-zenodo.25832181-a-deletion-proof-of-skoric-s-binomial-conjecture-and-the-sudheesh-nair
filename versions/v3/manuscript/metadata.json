@@ -1,0 +1,23 @@
+{
+  "id": "skoric-truncated-binomial-mean",
+  "revision": 3,
+  "problem_ids": [
+    "skoric-truncated-binomial-mean"
+  ],
+  "topic": "Škorić's conjecture on the cap-normalized truncated binomial mean",
+  "title": "A deletion proof of Škorić’s binomial conjecture and the Sudheesh–Nair variance identity",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "Uniform deletion proves Škorić’s Conjecture 1 [2, §6.2, p. 966, (35)] on decreasing normalized binomial means by recovering, for caps below the row length, an equivalent form of the conditional variance identity of Sudheesh and Nair (2010, [3, p. 83, Example 1]). The comparison also follows from Zhu, Li and Hayashi (2022, [4, p. 10, Lemma 3.5]). For general weights the deletion argument gives a covariance formula with an equality criterion and extends to normalized factorial moments. We recover Škorić’s even endpoint, evaluate the odd endpoint and prove that both minima are unique.",
+  "summary": "A deletion proof gives the gap between adjacent normalized binomial means for every positive integer cap and 0 < p < 1. Below the full row this identity is equivalent to Sudheesh and Nair’s conditional variance formula (2010, Example 1). The written proof extends the covariance identity to normalized factorial moments with an equality criterion. The Lean result covers the non-strict fair-binomial comparison for 1 ≤ r < s and 2s ≤ n.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/275baca4d992d4c9346f9ae8e0889b058427171c/D5/S3/Entropy/PoissonBinomial/SkoricTruncatedBinomialMean.lean"
+}
